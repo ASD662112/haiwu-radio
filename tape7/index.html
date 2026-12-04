@@ -1,0 +1,766 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Index of /~tape7/</title>
+<style type="text/css">
+body { background-color:#ffffff; color:#000000; font-family:"Courier New",Courier,monospace; font-size:14px; margin:14px; }
+a { color:#0000cc; }
+a:visited { color:#551a8b; }
+h1 { font-size:16px; font-weight:bold; margin:0 0 10px 0; }
+pre { font-family:"Courier New",Courier,monospace; font-size:14px; line-height:1.6; margin:0; }
+.hr { border-top:1px solid #999; margin:10px 0; }
+.small { font-size:12px; color:#555; }
+.hwbox { border:1px solid #666; background:#f4f4f4; padding:10px 12px; margin:16px 0; font-family:宋体,SimSun,sans-serif; font-size:13px; }
+.hw-hints { margin:10px 0; }
+.hw-hints-btn { font-family:宋体; font-size:12px; padding:4px 10px; background:#e0e0e0;
+                border:1px solid #999; cursor:pointer; }
+.hw-hints-btn:hover { background:#d0d0d0; }
+.hw-hints-btn:disabled { color:#999; cursor:default; }
+.hw-hint { margin:6px 0; padding:6px 10px; background:#fffbe0; border-left:3px solid #d0b040;
+           font-family:宋体,SimSun,sans-serif; font-size:13px; }
+.hw-msg-ok { color:#006600; font-weight:bold; }
+.hw-msg-err { color:#990000; font-weight:bold; }
+.hw-msg-warn { color:#886600; }
+input[type=text] { font-family:"Courier New",monospace; font-size:14px; padding:3px 6px; border:1px solid #666; }
+button[type=submit] { font-family:宋体; font-size:12px; padding:4px 12px; background:#e0e0e0;
+                      border:1px solid #666; cursor:pointer; }
+button[type=submit]:hover { background:#d0d0d0; }
+.denied { font-family:"Courier New",monospace; }
+.spectro-wrap { margin:12px 0; }
+canvas#spec { background:#04120a; border:1px solid #666; width:100%; max-width:760px; height:220px; display:block; }
+</style>
+</head>
+<body>
+
+<!-- 这个目录本来不该被列出来的。1999 年搬家的时候忘了关 Indexes。 -->
+
+<h1>Index of /~tape7/</h1>
+
+<div class="hr"></div>
+
+<pre>
+&lt;img src="/icons/back.gif" alt="[DIR]"&gt; <a href="/">Parent Directory</a>
+&lt;img src="/icons/sound2.gif" alt="[SND]"&gt; <a href="tape7-0317.wav">tape7-0317.wav</a>            2.8M
+&lt;img src="/icons/sound2.gif" alt="[SND]"&gt; <a href="tape7-noise.wav">tape7-noise.wav</a>            1.9M
+&lt;img src="/icons/text.gif" alt="[TXT]"&gt;  <a href="readme.txt">readme.txt</a>                 1.1K
+&lt;img src="/icons/unknown.gif" alt="[   ]"&gt; <a href=".htaccess">.htaccess</a>                   241
+</pre>
+
+<div class="hr"></div>
+
+<pre class="small">
+Apache/1.3.9 Server at haiwu-radio.net Port 80
+</pre>
+
+<!-- ============================================================
+     以下为本站点内容区（受 ?k= 保护，非目录列表本身）
+     ============================================================ -->
+
+<div id="gate" style="display:none;">
+  <div class="hr"></div>
+  <h1 style="font-family:'Courier New',monospace;">readme.txt</h1>
+  <pre style="white-space:pre-wrap;">
+==================================================
+ 第七频率  1998.03.17  03:00
+ 原始母带  /~tape7/tape7-0317.wav
+==================================================
+
+ 这盘带子是 1998 年 3 月 18 日凌晨从台里带出来的。
+ 值班的人说，那天晚上播的不是提前录好的节目。
+
+ 带子里有 28 分钟。前面 26 分钟是念信。
+ 最后两分钟，是一段没有声音的东西。
+
+ 不要用耳朵听最后那两分钟。
+ 用眼睛看。
+  </pre>
+
+  <div class="spectro-wrap">
+    <p class="small" style="font-family:宋体;font-size:13px;color:#333;">
+      <b>tape7-noise.wav</b> —— 母带最后两分钟（已转码，可直接播放）
+    </p>
+    <p>
+      <button type="button" id="btn-play" style="font-family:宋体;font-size:12px;padding:4px 12px;
+        background:#e0e0e0;border:1px solid #666;cursor:pointer;">▶ 播放</button>
+      &nbsp;<span class="small" id="play-label" style="color:#555;">未播放</span>
+    </p>
+    <audio id="au-noise" preload="none" src="/haiwu-radio/assets/audio/tape7-spectrum.mp3"></audio>
+
+    <p class="small" style="font-family:宋体;font-size:13px;color:#333;margin-top:14px;">
+      <b>频谱分析</b>
+    </p>
+    <canvas id="spec" width="760" height="220"></canvas>
+    <p style="margin:8px 0 0 0;">
+      <button type="button" id="btn-analyze" style="font-family:宋体;font-size:12px;padding:4px 12px;
+        background:#e0e0e0;border:1px solid #666;cursor:pointer;">分析频谱</button>
+      &nbsp;<span class="small" id="an-label" style="color:#555;"></span>
+    </p>
+    <p class="small" style="font-family:宋体;font-size:12px;color:#666;margin-top:6px;">
+      注：浏览器内置的分析分辨率有限。要看清楚，建议下载后用 Audacity 或 Sonic Visualiser 打开。
+    </p>
+  </div>
+
+  <div class="hwbox">
+    <p style="margin:0 0 8px 0;"><b>最后那两分钟里，藏着什么词？</b></p>
+    <p class="small" style="margin:0 0 10px 0;color:#555;">
+      用英文填。全大写或全小写都可以。
+    </p>
+    <form id="ans-form" autocomplete="off">
+      <input type="text" id="ans-input" maxlength="20" placeholder="WORD" style="width:180px;">
+      &nbsp;
+      <button type="submit">提交</button>
+      &nbsp;<span id="ans-msg"></span>
+    </form>
+    <div id="ans-ok" hidden style="margin-top:12px;padding:10px;background:#e8f4e8;border-left:4px solid #2a7a2a;">
+      <p style="margin:0 0 8px 0;"><b>SEVENTH —— 第七。</b></p>
+      <p style="margin:0;line-height:1.9;font-size:13px;">
+        你解出来了。但这一章到这里还没完。<br><br>
+        母带最后那两分钟，如果把它画成频谱图，会看到这个词。<br>
+        这不是录音，是有人<b>用声音的频率画了两个字</b>。<br><br>
+        1998 年 3 月 18 日凌晨，值班员在带子末尾录了这段东西，
+        然后带着带子离开了广播大楼。<br>
+        他没再回来。
+      </p>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px dashed #9ac89a;">
+        <p style="margin:0 0 8px 0;"><b>第 2 章　三条路，同一件事</b></p>
+        <p style="margin:0 0 10px 0;line-height:1.9;font-size:13px;">
+          现在你有三条线索，通向同一件事。哪一条都可以，顺序不限：
+        </p>
+        <p style="margin:0 0 6px 0;font-size:13px;">
+          <b>① 官方说法</b>　
+          <a href="http://msa-haiwu.gov-mirror.net/" target="_blank">海事局 0317 号通告镜像</a>
+          <span class="small" style="color:#666;">— 结论是"没有船舶遇险"</span>
+        </p>
+        <p style="margin:0 0 6px 0;font-size:13px;">
+          <b>② 家属的记忆</b>　
+          <a href="http://blog.oldfriend-haiwu.net/" target="_blank">「等一个人回来」博客</a>
+          <span class="small" style="color:#666;">— 一个女儿写了五年</span>
+        </p>
+        <p style="margin:0 0 10px 0;font-size:13px;">
+          <b>③ 气象站的数据</b>　
+          <a href="http://meteo-1998.haiwu-radio.net/" target="_blank">1998 年 3 月逐小时记录</a>
+          <span class="small" style="color:#666;">— 03:00 那一行是空的</span>
+        </p>
+        <p style="margin:0;" class="small" style="color:#666;">
+          三条都做完之后，回到这里 —— 会有最后一道题。
+        </p>
+        <p id="c2-progress" style="margin:10px 0 0 0;font-size:12px;color:#666;"></p>
+      </div>
+    </div>
+    <div id="ans-hints"></div>
+  </div>
+
+  <!-- ============ 第 2 章终局（三条路径都完成后解锁） ============ -->
+  <div id="c2-final" hidden style="margin-top:20px;border:2px solid #2a7a2a;background:#f4faf4;padding:14px 16px;">
+    <p style="margin:0 0 10px 0;font-family:'Courier New',monospace;font-size:15px;">
+      <b>readme2.txt</b>
+    </p>
+    <pre style="white-space:pre-wrap;font-family:'Courier New',monospace;font-size:13px;line-height:1.9;margin:0 0 14px 0;">
+==================================================
+ 如果你读到这里，说明你把三条路都走完了。
+==================================================
+
+ 海事局说：没有船舶报告。
+ 博客说：  他不是失踪，是被抹掉了。
+ 气象站说：03:00 那一行是空的。
+
+ 三份记录，三个不同的空缺。
+ 同一小时，同一天。
+
+ 我离开广播大楼那天，带走了带子，
+ 也带走了那盘通话录音。
+ 海事局说附件 2"缺失"——
+ 不是缺失。是我拿的。
+
+ 因为那盘录音里，值班员说了实话：
+ "记录上没有"。
+ 他没说"没有船"。他说"记录上没有"。
+
+ 差一个字，差一条命。
+
+ 带子我还回来了。放在老地方。
+ 你们听到的这段，是我留给最后一个听众的。
+
+ 如果要找我——
+ 数字在日期里。日期在带子里。
+ 带子的编号，你们已经知道了。
+
+ 不用找我。找到真相就够了。
+==================================================
+    </pre>
+
+    <div class="hwbox">
+      <p style="margin:0 0 8px 0;"><b>最后一道题：他说"数字在日期里"。</b></p>
+      <p class="small" style="margin:0 0 10px 0;color:#555;">
+        不是 0317。是<b>那件事真正发生的日期</b>——三条线索都指向它，
+        但不是事发当天。填四位数。
+      </p>
+      <form id="final-form" autocomplete="off">
+        <input type="text" id="final-input" maxlength="12" placeholder="四位数字" style="width:160px;">
+        &nbsp;
+        <button type="submit">提交</button>
+        &nbsp;<span id="final-msg"></span>
+      </form>
+      <div id="final-ok" hidden style="margin-top:14px;padding:14px;background:#e8f4e8;border-left:4px solid #1a6a1a;">
+        <p style="margin:0 0 10px 0;font-size:15px;"><b>0318</b></p>
+        <p style="margin:0 0 12px 0;line-height:2;">
+          事发是 3 月 17 日凌晨 3 点。<br>
+          但所有官方文件、所有记录、所有落款，写的都是 <b>3 月 18 日</b>。<br><br>
+          那件事"正式发生"的日期，是 3 月 18 日 ——
+          也就是<b>他们决定让它不存在的那一天</b>。<br><br>
+          值班员带走带子，是 3 月 18 日凌晨。<br>
+          海事局发通告，是 3 月 18 日。<br>
+          气象站的异常，记在 3 月 17 日到 18 日的交界。<br><br>
+          一天之差，一个人就没有了。
+        </p>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid #9ac89a;">
+          <p style="margin:0 0 10px 0;"><b>—— 第 2 章 完 ——</b></p>
+          <p style="margin:0 0 8px 0;line-height:1.9;font-size:13px;">
+            你现在知道的事情：<br>
+            · 1998 年 3 月 17 日凌晨，港区东南有一艘船出了事<br>
+            · 船上有人用不标准的摩斯敲了求救信号<br>
+            · 电台录下了这段，值班员把带子带走了<br>
+            · 海事局的结论是"没有船舶报告"，通告晚了一天发<br>
+            · 一个十六岁的女孩写了五年博客，等她父亲回来<br>
+            · 阿雾在 1998 年 3 月之后消失了 11 个月，回来时"声音换了一个人"
+          </p>
+          <p style="margin:12px 0 0 0;color:#555;font-size:13px;">
+            你还不知道的：<br>
+            · 那艘船叫什么，船上几个人<br>
+            · 阿雾是谁<br>
+            · 1999 年 2 月复播时，坐在话筒前的是谁
+          </p>
+          <p style="margin:14px 0 0 0;font-size:12px;color:#888;">
+            第 3 章《复播》—— 见下方
+          </p>
+        </div>
+      </div>
+      <div id="final-hints"></div>
+    </div>
+  </div>
+
+  <!-- ============ 第 3 章（第 2 章终局完成后解锁） ============ -->
+  <div id="c3-block" hidden style="margin-top:24px;border:2px solid #8a6a20;background:#1c1a10;padding:16px 18px;color:#d8c8a0;">
+    <p style="margin:0 0 12px 0;font-family:'Courier New',monospace;font-size:15px;">
+      <b>readme3.txt</b>
+    </p>
+    <pre style="white-space:pre-wrap;font-family:'Courier New',monospace;font-size:13px;line-height:1.9;margin:0 0 14px 0;color:#d8c8a0;">
+==================================================
+ 第 3 章　复　播
+==================================================
+
+ 1998 年 3 月之后，《第七频率》停了 11 个月。
+ 1999 年 2 月 5 日，它复播了。
+
+ 台里的说法是：主持人未更换。
+
+ 技术上，这句话没撒谎。
+ 署名一直是"阿雾"。
+
+ 但有个人，听了三年，觉得声音不对。
+ 他把两段录音放在一起比对，写了一份记录。
+
+ 还有一个人，在档案馆里查到了一张表。
+ 表上有两个名字，都被涂黑了。
+ 但出生年没涂。
+==================================================
+    </pre>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px dashed #6a5a30;">
+      <p style="margin:0 0 10px 0;"><b>第 3 章　两条线索</b></p>
+      <p style="margin:0 0 6px 0;font-size:13px;">
+        <b>① 声音比对</b>　
+        <a href="http://haiwu-radio.net/~voice/" target="_blank">《第七频率》录音比对</a>
+        <span class="small" style="color:#8a7a50;">— 两段同一封信，两个人念</span>
+      </p>
+      <p style="margin:0 0 10px 0;font-size:13px;">
+        <b>② 人事档案</b>　
+        <a href="http://archive.haiwu-radio.net/record-0473.html" target="_blank">卷宗 HW-1999-0473</a>
+        <span class="small" style="color:#8a7a50;">— 两个被涂黑的名字</span>
+      </p>
+      <p id="c3-progress" style="margin:10px 0 0 0;font-size:12px;color:#8a7a50;"></p>
+    </div>
+  </div>
+
+  <!-- ============ 第 3 章终局 ============ -->
+  <div id="c3-final" hidden style="margin-top:20px;border:2px solid #c8a050;background:#1c1a10;padding:16px 18px;color:#d8c8a0;">
+    <p style="margin:0 0 12px 0;font-family:'Courier New',monospace;font-size:15px;">
+      <b>readme4.txt　（最后一页）</b>
+    </p>
+    <pre style="white-space:pre-wrap;font-family:'Courier New',monospace;font-size:13px;line-height:1.9;margin:0 0 14px 0;color:#d8c8a0;">
+==================================================
+ 给最后一个听众
+==================================================
+
+ 我妈在 1998 年 3 月 18 日凌晨，
+ 把带子交给了我。
+
+ 她说：这盘带子里有一条船。
+ 她说：船上有人。
+ 她说：如果我不说，就没人会说。
+
+ 然后她就走了。
+ 她没说她去哪。
+
+ 我 17 岁，用她的名字坐进了播音室。
+ 我念了四年信。
+ 每一封，我都在等一个署名"港区十七号"的人。
+
+ 后来我明白了：
+ 那个署名，一直是我自己。
+
+ 2003 年 4 月，台里散了。
+ 我把带子还回去了。
+ 我搬走了。
+
+ 如果有人在很多年以后翻到这里——
+ 我妈叫 ████。
+ 我叫 ████。
+ 我们都叫阿雾。
+
+ 那艘船，到现在还是没有名字。
+==================================================
+    </pre>
+
+    <div class="hwbox" style="background:#0e0c08;border-color:#6a5a30;">
+      <p style="margin:0 0 8px 0;color:#e8dcc0;"><b>最后一道题：母亲叫什么？</b></p>
+      <p class="small" style="margin:0 0 10px 0;color:#8a7a50;">
+        名字被涂黑了。但档案里留了一个数字，能反推出她是谁。<br>
+        卷宗 HW-1999-0473 里，序号 03 的出生年是 <b>1969</b>。<br>
+        序号 03 和 04 住同一个地址。而那个地址，在档案里出现过三次。<br><br>
+        填那个<b>地址的门牌号</b>（阿拉伯数字）。
+      </p>
+      <form id="c3f-form" autocomplete="off">
+        <input type="text" id="c3f-input" maxlength="12" placeholder="数字" style="width:140px;">
+        &nbsp;
+        <button type="submit">提交</button>
+        &nbsp;<span id="c3f-msg"></span>
+      </form>
+      <div id="c3f-ok" hidden style="margin-top:14px;padding:14px;background:#1a2410;border-left:4px solid #c8a050;">
+        <p style="margin:0 0 10px 0;color:#e8d090;"><b>十七。</b></p>
+        <p style="margin:0 0 12px 0;line-height:2;font-size:13px;">
+          港区十七号。<br><br>
+          这个地址出现过四次：<br>
+          · 博客作者的自我介绍<br>
+          · 1998 年母带里念的那封信的署名<br>
+          · 人事档案里，母亲和女儿的共同住址<br>
+          · 海事局值班记录里，"03:31 接来电，男声，港区十七号"<br><br>
+          母亲住在这里，女儿住在这里，写信的人住在这里。<br>
+          <b>因为写信的人，就是她们自己。</b>
+        </p>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid #6a5a30;">
+          <p style="margin:0 0 10px 0;color:#e8dcc0;"><b>—— 第 3 章 完 ——</b></p>
+          <p style="margin:0 0 10px 0;line-height:2;font-size:13px;">
+            你现在知道的事：<br>
+            · 1998 年 3 月 17 日凌晨，港区东南有一条没有名字的船<br>
+            · 船上有人用不标准的摩斯敲了求救<br>
+            · 母亲（阿雾，29 岁）在节目里念了一封"替人念"的信<br>
+            · 3 月 18 日凌晨，她把带子交给 17 岁的女儿，然后离开<br>
+            · 女儿用母亲的名字继续念了四年信<br>
+            · 海事局说"没有船舶报告"，通告晚一天发<br>
+            · 一个十六岁的女孩写了五年博客，等她父亲回来<br>
+            · 博客作者、写信人、代班主持人——是同一个人
+          </p>
+          <p style="margin:14px 0 0 0;color:#8a7a50;font-size:13px;">
+            你还不知道的：<br>
+            · 那艘船叫什么，船上几个人<br>
+            · 母亲去了哪里<br>
+            · 父亲是不是在船上<br>
+            · 1998 年 3 月 18 日凌晨，母亲为什么必须走
+          </p>
+          <p style="margin:14px 0 0 0;font-size:12px;color:#6a5a30;">
+            第 4 章《没有名字的船》—— 待做。
+          </p>
+        </div>
+      </div>
+      <div id="c3f-hints"></div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+  <pre class="small">
+Apache/1.3.9 Server at haiwu-radio.net Port 80
+  </pre>
+</div>
+
+<!-- 403 页（无 ?k= 或 k 错误时显示） -->
+<div id="denied" class="denied" style="display:none;">
+  <div class="hr"></div>
+  <h1>Forbidden</h1>
+  <p>You don't have permission to access /~tape7/ on this server.</p>
+  <div class="hr"></div>
+  <p class="small">
+    Apache/1.3.9 Server at haiwu-radio.net Port 80<br>
+    <!-- 这行是 1999 年留下的，一直没删 -->
+    <!-- 需要访问码。找 webmaster，或者问台里的人。 -->
+  </p>
+</div>
+
+<script src="/haiwu-radio/shared/hw.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var gate = document.getElementById('gate');
+  var denied = document.getElementById('denied');
+
+  /* ---------- 1. 访问码校验 ---------- */
+  // 正确码就是 p2 的答案（0317），来自论坛录音
+  var qs = new URLSearchParams(location.search);
+  var k = qs.get('k') || '';
+
+  var allowed = false;
+  if (k) {
+    allowed = HW.check('p3', k);
+  }
+  // 已通过过的玩家（localStorage）直接放行，避免刷新后又要输码
+  if (!allowed && HW.progress.has('p3')) allowed = true;
+
+  if (allowed) {
+    HW.progress.unlock('p3');
+    HW.progress.setChapter(3);
+    gate.style.display = 'block';
+  } else {
+    denied.style.display = 'block';
+  }
+
+  /* ---------- 2. 频谱可视化（离线整段渲染） ---------- */
+  var canvas = document.getElementById('spec');
+  var ctx = canvas.getContext('2d');
+  var audio = document.getElementById('au-noise');
+  var btn = document.getElementById('btn-play');
+  var lbl = document.getElementById('play-label');
+  var btnAn = document.getElementById('btn-analyze');
+  var anLbl = document.getElementById('an-label');
+
+  var CW = canvas.width, CH = canvas.height;
+
+  function drawIdle() {
+    ctx.fillStyle = '#04120a';
+    ctx.fillRect(0, 0, CW, CH);
+    // 网格
+    ctx.strokeStyle = 'rgba(40,120,70,0.22)';
+    ctx.lineWidth = 1;
+    for (var x = 0; x < CW; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, CH); ctx.stroke();
+    }
+    for (var y = 0; y < CH; y += 30) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(CW, y); ctx.stroke();
+    }
+    ctx.fillStyle = '#0d3a22';
+    ctx.font = '13px "Courier New", monospace';
+    ctx.fillText('// 等待信号…… 点击「分析频谱」', 14, 26);
+  }
+
+  /* 迭代基 2 FFT */
+  function fft(re, im) {
+    var n = re.length, i, j, len, k;
+    for (i = 1, j = 0; i < n; i++) {
+      var bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) {
+        var t = re[i]; re[i] = re[j]; re[j] = t;
+        t = im[i]; im[i] = im[j]; im[j] = t;
+      }
+    }
+    for (len = 2; len <= n; len <<= 1) {
+      var ang = -2 * Math.PI / len;
+      var wr = Math.cos(ang), wi = Math.sin(ang);
+      var half = len >> 1;
+      for (i = 0; i < n; i += len) {
+        var cr = 1, ci = 0;
+        for (k = 0; k < half; k++) {
+          var p = i + k, q = p + half;
+          var vr = re[q] * cr - im[q] * ci;
+          var vi = re[q] * ci + im[q] * cr;
+          re[q] = re[p] - vr; im[q] = im[p] - vi;
+          re[p] = re[p] + vr; im[p] = im[p] + vi;
+          var ncr = cr * wr - ci * wi;
+          ci = cr * wi + ci * wr;
+          cr = ncr;
+        }
+      }
+    }
+  }
+
+  var analyzed = false;
+
+  async function analyze() {
+    if (analyzed) return;
+    anLbl.textContent = '正在读取音频……';
+    btnAn.disabled = true;
+    try {
+      var resp = await fetch(audio.getAttribute('src'));
+      var buf = await resp.arrayBuffer();
+      anLbl.textContent = '正在解码……';
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var tmpCtx = new AC();
+      var ab = await tmpCtx.decodeAudioData(buf.slice(0));
+      var data = ab.getChannelData(0);
+      var sr = ab.sampleRate;
+      tmpCtx.close();
+
+      anLbl.textContent = '正在计算频谱……';
+      await new Promise(function (r) { setTimeout(r, 16); });
+
+      var N = 2048;
+      var win = new Float32Array(N);
+      for (var i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+
+      var cols = CW;
+      var hop = Math.max(1, Math.floor((data.length - N) / cols));
+      var bins = N / 2 + 1;
+      var fmax = 8000;
+      var maxBin = Math.min(bins - 1, Math.round(fmax / (sr / N)));
+
+      // 逐列 FFT，存 dB
+      var db = new Float32Array(cols * CH);
+      var re = new Float32Array(N), im = new Float32Array(N);
+      var globalMax = -Infinity;
+
+      for (var c = 0; c < cols; c++) {
+        var off = c * hop;
+        for (var n = 0; n < N; n++) {
+          var s = (off + n < data.length) ? data[off + n] : 0;
+          re[n] = s * win[n];
+          im[n] = 0;
+        }
+        fft(re, im);
+        for (var r = 0; r < CH; r++) {
+          // 第 0 行 = 高频端
+          var frac = 1 - (r + 0.5) / CH;
+          var b = Math.round(frac * maxBin);
+          if (b < 0) b = 0;
+          if (b > maxBin) b = maxBin;
+          var mag = Math.sqrt(re[b] * re[b] + im[b] * im[b]);
+          var v = 20 * Math.log10(mag + 1e-9);
+          db[c * CH + r] = v;
+          if (v > globalMax) globalMax = v;
+        }
+      }
+
+      // 映射到 0..1，画
+      var img = ctx.createImageData(CW, CH);
+      var lo = globalMax - 62;   // 动态范围 62 dB
+      for (var y2 = 0; y2 < CH; y2++) {
+        for (var x2 = 0; x2 < CW; x2++) {
+          var val = (db[x2 * CH + y2] - lo) / (globalMax - lo);
+          val = Math.max(0, Math.min(1, val));
+          val = Math.pow(val, 1.5);          // 提高对比
+          var idx = (y2 * CW + x2) * 4;
+          // 磷光绿：黑 -> 深绿 -> 亮绿 -> 近白
+          var g = Math.pow(val, 0.85);
+          img.data[idx]     = Math.round(255 * Math.min(1, g * 0.55));
+          img.data[idx + 1] = Math.round(255 * Math.min(1, g * 1.05));
+          img.data[idx + 2] = Math.round(255 * Math.max(0, g - 0.5) * 0.9);
+          img.data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+
+      // 坐标标注
+      ctx.fillStyle = 'rgba(140,220,170,0.75)';
+      ctx.font = '10px "Courier New", monospace';
+      ctx.fillText('8k', 4, 12);
+      ctx.fillText('4k', 4, CH / 2);
+      ctx.fillText('0', 4, CH - 4);
+      ctx.fillText('0s', 4, CH - 14);
+      ctx.fillText((data.length / sr).toFixed(1) + 's', CW - 34, CH - 4);
+
+      analyzed = true;
+      anLbl.textContent = '分析完成。看出什么了吗？';
+      btnAn.textContent = '重新分析';
+      btnAn.disabled = false;
+    } catch (e) {
+      anLbl.textContent = '分析失败：' + (e.message || e);
+      btnAn.disabled = false;
+    }
+  }
+
+  btnAn.addEventListener('click', function () {
+    if (analyzed) { analyzed = false; }
+    analyze();
+  });
+
+  btn.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play();
+      lbl.textContent = '播放中……';
+    } else {
+      audio.pause();
+      lbl.textContent = '已暂停';
+    }
+  });
+
+  audio.addEventListener('ended', function () {
+    lbl.textContent = '播放结束。';
+  });
+
+  drawIdle();
+
+  /* ---------- 3. 答案 ---------- */
+  if (allowed) {
+    HW.bindAnswer({
+      form: '#ans-form',
+      msg: '#ans-msg',
+      ok: '#ans-ok',
+      id: 'p4',
+      okText: '对了。',
+      failText: '不对。再看看频谱。',
+      onSuccess: function () {
+        HW.progress.unlock('p4');
+        HW.progress.setChapter(4);
+      }
+    });
+
+    if (HW.progress.has('p4')) {
+      document.getElementById('ans-ok').hidden = false;
+      var m = document.getElementById('ans-msg');
+      m.textContent = '已记录。';
+      m.className = 'hw-msg hw-msg-ok';
+    }
+
+    HW.makeHints(document.getElementById('ans-hints'), [
+      '声音本身是噪声，信息在频率里。把音量调小，盯着频谱看。',
+      '用 Audacity / Sonic Visualiser 打开，切到频谱图模式，纵轴改成对数，横向拉宽。',
+      '频谱里写着一个英文单词，七个字母，意思是"第七"。'
+    ], 'hw_hint_p4');
+
+    /* ---------- 第 2 章：三条路径进度 ---------- */
+    var PATHS = [
+      { id: 'c2msa',   name: '① 海事局通告', url: 'http://msa-haiwu.gov-mirror.net/' },
+      { id: 'c2blog',  name: '② 家属博客',   url: 'http://blog.oldfriend-haiwu.net/' },
+      { id: 'c2meteo', name: '③ 气象站数据', url: 'http://meteo-1998.haiwu-radio.net/' }
+    ];
+
+    function renderPathProgress() {
+      var el = document.getElementById('c2-progress');
+      if (!el) return;
+      var done = PATHS.filter(function (p) { return HW.progress.has(p.id); });
+      var parts = PATHS.map(function (p) {
+        var ok = HW.progress.has(p.id);
+        return '<span style="color:' + (ok ? '#2a7a2a' : '#999') + ';">' +
+               (ok ? '✓ ' : '○ ') + p.name + '</span>';
+      });
+      el.innerHTML = '进度：' + parts.join('　') +
+        '　<b>' + done.length + '/3</b>';
+
+      // 三条都完成 -> 解锁终局
+      if (done.length === 3) {
+        var fin = document.getElementById('c2-final');
+        if (fin) {
+          fin.hidden = false;
+          if (!fin.dataset.scrolled) {
+            fin.dataset.scrolled = '1';
+            setTimeout(function () {
+              fin.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 400);
+          }
+        }
+      }
+    }
+
+    renderPathProgress();
+    window.addEventListener('focus', renderPathProgress);
+
+    /* ---------- 终局答题 ---------- */
+    HW.bindAnswer({
+      form: '#final-form',
+      msg: '#final-msg',
+      ok: '#final-ok',
+      id: 'c2final',
+      okText: '对了。',
+      failText: '不是这个数字。想想"决定让它不存在"的那天。',
+      onSuccess: function () {
+        HW.progress.unlock('c2final');
+        HW.progress.setChapter(6);
+      }
+    });
+
+    if (HW.progress.has('c2final')) {
+      document.getElementById('final-ok').hidden = false;
+      var fm = document.getElementById('final-msg');
+      fm.textContent = '已记录。';
+      fm.className = 'hw-msg hw-msg-ok';
+    }
+
+    HW.makeHints(document.getElementById('final-hints'), [
+      '不是 0317。文件上写的日期，比事发晚一天。',
+      '海事局通告落款 3 月 18 日；值班员带走带子是 3 月 18 日凌晨。',
+      '答案是 0318。'
+    ], 'hw_hint_c2final');
+
+    /* ---------- 第 3 章：两条线索进度 ---------- */
+    var C3_PATHS = [
+      { id: 'c3hotline', name: '① 声音比对', url: 'http://haiwu-radio.net/~voice/' },
+      { id: 'c3age',     name: '② 人事档案', url: 'http://archive.haiwu-radio.net/record-0473.html' }
+    ];
+
+    function renderC3() {
+      // 第 2 章终局完成 -> 解锁第 3 章
+      var c2done = HW.progress.has('c2final');
+      var blk = document.getElementById('c3-block');
+      if (c2done && blk) blk.hidden = false;
+
+      var el = document.getElementById('c3-progress');
+      if (el) {
+        var done = C3_PATHS.filter(function (p) { return HW.progress.has(p.id); });
+        var parts = C3_PATHS.map(function (p) {
+          var ok = HW.progress.has(p.id);
+          return '<span style="color:' + (ok ? '#a8d070' : '#6a5a30') + ';">' +
+                 (ok ? '✓ ' : '○ ') + p.name + '</span>';
+        });
+        el.innerHTML = '进度：' + parts.join('　') + '　<b>' + done.length + '/2</b>';
+
+        if (done.length === 2) {
+          var fin = document.getElementById('c3-final');
+          if (fin) {
+            fin.hidden = false;
+            if (!fin.dataset.scrolled) {
+              fin.dataset.scrolled = '1';
+              setTimeout(function () {
+                fin.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 400);
+            }
+          }
+        }
+      }
+    }
+
+    renderC3();
+    window.addEventListener('focus', renderC3);
+
+    /* ---------- 第 3 章终局答题 ---------- */
+    HW.bindAnswer({
+      form: '#c3f-form',
+      msg: '#c3f-msg',
+      ok: '#c3f-ok',
+      id: 'c3final',
+      okText: '对了。',
+      failText: '不是这个数字。想想那个地址的门牌。',
+      onSuccess: function () {
+        HW.progress.unlock('c3final');
+        HW.progress.setChapter(9);
+      }
+    });
+
+    if (HW.progress.has('c3final')) {
+      document.getElementById('c3f-ok').hidden = false;
+      var c3m = document.getElementById('c3f-msg');
+      c3m.textContent = '已记录。';
+      c3m.className = 'hw-msg hw-msg-ok';
+    }
+
+    HW.makeHints(document.getElementById('c3f-hints'), [
+      '不是名字。提示说填"地址的门牌号"。',
+      '博客作者住在"港区十七号"。人事档案里母亲和女儿也是这个地址。',
+      '答案是 17。'
+    ], 'hw_hint_c3final');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>《第七频率》录音比对 - 声音档案</title>
+<style type="text/css">
+body { background-color:#141210; color:#c8c0b0; font-family:"宋体",SimSun,serif;
+       font-size:13px; margin:0; padding:0; }
+a { color:#c8a050; }
+.wrap { width:860px; margin:0 auto; padding:24px 0; }
+h1 { font-size:19px; color:#e8dcc0; margin:0 0 6px 0; font-weight:normal; letter-spacing:2px; }
+.sub { font-size:12px; color:#7a7060; letter-spacing:1px; margin-bottom:22px;
+       border-bottom:1px solid #3a3428; padding-bottom:14px; }
+.small { font-size:11px; color:#7a7060; }
+.panel { background:#1c1a16; border:1px solid #3a3428; padding:14px 16px; margin-bottom:16px; }
+.panel h2 { font-size:14px; color:#e0d0a8; margin:0 0 10px 0; font-weight:normal;
+            border-left:3px solid #c8a050; padding-left:8px; }
+.ver { display:table; width:100%; }
+.ver > div { display:table-cell; width:50%; vertical-align:top; padding-right:14px; }
+.ver > div:last-child { padding-right:0; padding-left:14px; }
+.wave { background:#0e0c0a; border:1px solid #2a2620; height:70px; margin:8px 0;
+        position:relative; overflow:hidden; }
+.wave canvas { display:block; width:100%; height:70px; }
+.btn { font-family:宋体; font-size:12px; padding:5px 14px; background:#3a3428;
+       color:#e0d0a8; border:1px solid #5a5040; cursor:pointer; }
+.btn:hover { background:#4a4438; }
+.btn:active { background:#2a2620; }
+.lbl { font-size:11px; color:#8a8070; margin-left:8px; }
+table.spec { width:100%; border-collapse:collapse; margin:10px 0; }
+table.spec td, table.spec th { border:1px solid #3a3428; padding:5px 8px; font-size:12px; }
+table.spec th { background:#26221c; color:#c8b890; text-align:left; font-weight:normal; }
+.diff { color:#e07050; }
+.same { color:#70b070; }
+.quote { background:#0e0c0a; border-left:3px solid #5a5040; padding:8px 12px;
+         margin:8px 0; font-size:12px; color:#a89c88; line-height:1.9; }
+.hwbox { background:#1c1a16; border:2px solid #5a5040; padding:14px 16px; margin:20px 0; }
+.hw-hints { margin:10px 0; }
+.hw-hints-btn { font-family:宋体; font-size:12px; padding:4px 10px; background:#2a2620;
+                border:1px solid #4a4438; color:#c8c0b0; cursor:pointer; }
+.hw-hints-btn:hover { background:#3a3428; }
+.hw-hints-btn:disabled { color:#5a5040; cursor:default; }
+.hw-hint { margin:6px 0; padding:6px 10px; background:#2a2418; border-left:3px solid #c8a050;
+           font-size:12px; color:#c8c0b0; }
+.hw-msg-ok { color:#70b070; font-weight:bold; }
+.hw-msg-err { color:#e07050; font-weight:bold; }
+input[type=text] { font-family:宋体; font-size:13px; padding:4px 8px; background:#0e0c0a;
+                   border:1px solid #5a5040; color:#e8dcc0; }
+input[type=submit], button[type=submit] { font-family:宋体; font-size:12px; padding:5px 16px;
+                   background:#c8a050; color:#141210; border:1px solid #a88030; cursor:pointer; }
+button[type=submit]:hover { background:#d8b060; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>《第七频率》录音比对</h1>
+<div class="sub">
+  私人整理 · 非官方 · 仅供比对研究<br>
+  整理者：一位老听众　最后更新：2004 年 11 月
+</div>
+
+<div class="panel">
+  <p class="small" style="margin:0 0 12px 0;">
+    说明：以下两段是同一封信的朗读。文字完全一样。<br>
+    一段是 1998 年 3 月 17 日的母带，一段是 1999 年 2 月复播时的录音。<br>
+    台里说"主持人未更换"。我听了三年，觉得不太对。你们自己听。
+  </p>
+
+  <div class="ver">
+    <div>
+      <h2>版本 A　1998.03.17</h2>
+      <div class="wave"><canvas id="waveA" width="400" height="70"></canvas></div>
+      <button class="btn" id="playA">▶ 播放</button>
+      <span class="lbl" id="lblA">未播放</span>
+      <p class="small" style="margin:8px 0 0 0;">
+        来源：HW-1998-0317 母带<br>
+        时长 30 秒 · 单声道 · 磁带转录
+      </p>
+      <audio id="auA" preload="none" src="/haiwu-radio/assets/audio/a-wu-1998.mp3"></audio>
+    </div>
+    <div>
+      <h2>版本 B　1999.02.05</h2>
+      <div class="wave"><canvas id="waveB" width="400" height="70"></canvas></div>
+      <button class="btn" id="playB">▶ 播放</button>
+      <span class="lbl" id="lblB">未播放</span>
+      <p class="small" style="margin:8px 0 0 0;">
+        来源：复播首夜，听众自录<br>
+        时长 26 秒 · 单声道 · 收音机输出
+      </p>
+      <audio id="auB" preload="none" src="/haiwu-radio/assets/audio/a-wu-1999.mp3"></audio>
+    </div>
+  </div>
+
+  <p style="margin:14px 0 0 0;">
+    <button class="btn" id="playBoth">▶ 先后播放（对比）</button>
+    <span class="lbl" id="lblBoth"></span>
+  </p>
+</div>
+
+<div class="panel">
+  <h2>我的比对记录</h2>
+
+  <p class="small">同一段文字：</p>
+  <div class="quote">
+    来信编号零三一七。我念这封信，是替一个说不出口的人念。<br>
+    他说，三月十七那天夜里，港区东南有一条船。船上有人。<br>
+    他说，那条船没有名字，因为本来就不该有。<br>
+    他还说，如果有一天有人问起，就说不知道。<br>
+    ——我念完了。
+  </div>
+
+  <table class="spec">
+    <tr>
+      <th width="140">比对项</th>
+      <th width="220">版本 A（1998）</th>
+      <th width="220">版本 B（1999）</th>
+      <th>判断</th>
+    </tr>
+    <tr>
+      <td>语速</td>
+      <td>很慢，每句之间有停顿</td>
+      <td>偏快，停顿短</td>
+      <td class="diff">不同</td>
+    </tr>
+    <tr>
+      <td>音高</td>
+      <td>偏低，沉</td>
+      <td>偏高，亮</td>
+      <td class="diff">不同</td>
+    </tr>
+    <tr>
+      <td>口音</td>
+      <td>本地腔，"船"字咬得重</td>
+      <td>本地腔，但"船"字轻</td>
+      <td class="diff">不同</td>
+    </tr>
+    <tr>
+      <td>换气位置</td>
+      <td>在"他说"后面换气</td>
+      <td>在"那天夜里"后面换气</td>
+      <td class="diff">不同</td>
+    </tr>
+    <tr>
+      <td>最后一句</td>
+      <td>"我念完了"，平</td>
+      <td>"我念完了"，往上挑</td>
+      <td class="diff">不同</td>
+    </tr>
+    <tr>
+      <td>文字内容</td>
+      <td colspan="2" style="text-align:center;">完全一致</td>
+      <td class="same">相同</td>
+    </tr>
+  </table>
+
+  <p class="small" style="margin-top:14px;">
+    结论：<b>不是同一个人。</b>文字一字不差，声音完全不是。<br>
+    台里 2001 年回复我："主持人未更换。"<br>
+    那 1999 年坐在话筒前的是谁？
+  </p>
+</div>
+
+<div class="panel">
+  <h2>线索：接线记录</h2>
+  <p class="small" style="margin:0 0 10px 0;">
+    1999 年 2 月 5 日复播首夜，有听众打进了热线。这段录音我一直留着。
+  </p>
+  <div class="wave"><canvas id="waveC" width="820" height="70"></canvas></div>
+  <p style="margin:8px 0 0 0;">
+    <button class="btn" id="playC">▶ 播放热线录音</button>
+    <span class="lbl" id="lblC">未播放</span>
+  </p>
+  <audio id="auC" preload="none" src="/haiwu-radio/assets/audio/hotline.mp3"></audio>
+  <p class="small" style="margin:10px 0 0 0;">
+    时长 29 秒。音质差，建议戴耳机。<br>
+    录音里主持人说了一句话，我觉得是整件事的钥匙。
+  </p>
+</div>
+
+<!-- ============ 答题区 ============ -->
+<div class="hwbox">
+  <p style="margin:0 0 8px 0;color:#e8dcc0;"><b>1999 年坐在话筒前的，和 1998 年的，是什么关系？</b></p>
+  <p class="small" style="margin:0 0 10px 0;color:#8a8070;">
+    听热线录音。主持人自己说了。<br>
+    填两个字的称谓（例如"师徒""姐妹"这种格式）。
+  </p>
+  <form id="ans-form" autocomplete="off">
+    <input type="text" id="ans-input" maxlength="12" placeholder="两个字" style="width:150px;">
+    &nbsp;
+    <button type="submit">提交</button>
+    &nbsp;<span id="ans-msg"></span>
+  </form>
+  <div id="ans-ok" hidden style="margin-top:14px;padding:14px;background:#1a2418;border-left:4px solid #70b070;">
+    <p style="margin:0 0 10px 0;color:#a8e0a8;"><b>母女。</b></p>
+    <p style="margin:0 0 12px 0;line-height:2;font-size:13px;">
+      热线录音里，主持人说：<b>"是我妈。她 98 年三月以后就没再进过播音室。"</b><br><br>
+      所以：<br>
+      · 1998 年的阿雾 = 母亲<br>
+      · 1999 年复播的阿雾 = 女儿<br>
+      · 台里说"主持人未更换"，技术上没撒谎——<b>署名一直是"阿雾"</b><br><br>
+      可母亲为什么在 1998 年 3 月之后再没进过播音室？<br>
+      女儿为什么要用母亲的名字继续念信？
+    </p>
+    <p style="margin:0;" class="small" style="color:#8a8070;">
+      还有一件事：母亲念的那封信，署名是"港区十七号"。<br>
+      而博客的作者，也住在港区十七号。
+    </p>
+    <p style="margin:12px 0 0 0;">
+      <a href="http://archive.haiwu-radio.net/record-0473.html" target="_blank">
+        去查卷宗 HW-1999-0473 &raquo;
+      </a>
+    </p>
+  </div>
+  <div id="ans-hints"></div>
+</div>
+
+<p class="small" style="margin-top:24px;color:#5a5040;">
+  本站为私人整理，与海雾人民广播电台无关。<br>
+  音频仅供研究，请勿转载。
+</p>
+
+</div>
+
+<script src="/haiwu-radio/shared/hw.js"></script>
+<script>
+(function () {
+  /* ---------- 波形绘制（离线解码后画） ---------- */
+  function drawWave(canvasId, audioEl) {
+    var cv = document.getElementById(canvasId);
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+
+    function idle() {
+      ctx.fillStyle = '#0e0c0a';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#2a2620';
+      ctx.beginPath();
+      ctx.moveTo(0, H / 2);
+      ctx.lineTo(W, H / 2);
+      ctx.stroke();
+      ctx.fillStyle = '#3a3428';
+      ctx.font = '10px monospace';
+      ctx.fillText('未加载波形', 8, 14);
+    }
+    idle();
+
+    fetch(audioEl.getAttribute('src'))
+      .then(function (r) { return r.arrayBuffer(); })
+      .then(function (buf) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        var ac = new AC();
+        return ac.decodeAudioData(buf).then(function (ab) {
+          ac.close();
+          return ab;
+        });
+      })
+      .then(function (ab) {
+        var data = ab.getChannelData(0);
+        var step = Math.floor(data.length / W) || 1;
+        ctx.fillStyle = '#0e0c0a';
+        ctx.fillRect(0, 0, W, H);
+
+        // 中线
+        ctx.strokeStyle = '#2a2620';
+        ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+
+        // 波形
+        ctx.strokeStyle = '#c8a050';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var x = 0; x < W; x++) {
+          var start = x * step;
+          var end = Math.min(start + step, data.length);
+          var min = 0, max = 0;
+          for (var i = start; i < end; i += Math.max(1, Math.floor(step / 24))) {
+            var v = data[i];
+            if (v < min) min = v;
+            if (v > max) max = v;
+          }
+          ctx.moveTo(x + 0.5, H / 2 - max * H * 0.46);
+          ctx.lineTo(x + 0.5, H / 2 - min * H * 0.46);
+        }
+        ctx.stroke();
+      })
+      .catch(function () {
+        ctx.fillStyle = '#5a5040';
+        ctx.font = '10px monospace';
+        ctx.fillText('波形加载失败', 8, 14);
+      });
+  }
+
+  /* ---------- 播放控制 ---------- */
+  var auA = document.getElementById('auA');
+  var auB = document.getElementById('auB');
+  var auC = document.getElementById('auC');
+  var lblA = document.getElementById('lblA');
+  var lblB = document.getElementById('lblB');
+  var lblC = document.getElementById('lblC');
+  var lblBoth = document.getElementById('lblBoth');
+
+  function stopAll() {
+    [auA, auB, auC].forEach(function (a) {
+      if (a) { a.pause(); a.currentTime = 0; }
+    });
+  }
+
+  function bind(btnId, au, lbl, name) {
+    var btn = document.getElementById(btnId);
+    if (!btn || !au) return;
+    btn.addEventListener('click', function () {
+      var wasPlaying = !au.paused;
+      stopAll();
+      if (wasPlaying) {
+        lbl.textContent = '已停止';
+        return;
+      }
+      au.play();
+      lbl.textContent = '播放中……';
+      au.onended = function () { lbl.textContent = '播放结束'; };
+    });
+  }
+
+  bind('playA', auA, lblA, 'A');
+  bind('playB', auB, lblB, 'B');
+  bind('playC', auC, lblC, 'C');
+
+  // 先后播放
+  document.getElementById('playBoth').addEventListener('click', function () {
+    stopAll();
+    lblBoth.textContent = '先播 1998……';
+    auA.play();
+    auA.onended = function () {
+      lblBoth.textContent = '现在播 1999……';
+      auB.play();
+      auB.onended = function () {
+        lblBoth.textContent = '对比结束。听出差别了吗？';
+      };
+    };
+  });
+
+  /* ---------- 波形 ---------- */
+  drawWave('waveA', auA);
+  drawWave('waveB', auB);
+  drawWave('waveC', auC);
+
+  /* ---------- 答题 ---------- */
+  HW.bindAnswer({
+    form: '#ans-form',
+    msg: '#ans-msg',
+    ok: '#ans-ok',
+    id: 'c3hotline',
+    okText: '对了。',
+    failText: '不是这个。再听一遍热线录音。',
+    onSuccess: function () {
+      HW.progress.unlock('c3hotline');
+      HW.progress.setChapter(7);
+    }
+  });
+
+  if (HW.progress.has('c3hotline')) {
+    document.getElementById('ans-ok').hidden = false;
+    var m = document.getElementById('ans-msg');
+    m.textContent = '已记录。';
+    m.className = 'hw-msg hw-msg-ok';
+  }
+
+  HW.makeHints(document.getElementById('ans-hints'), [
+    '听最后那段热线录音。来电者问"以前是谁"，主持人回答了一句。',
+    '她说："是我妈。她 98 年三月以后就没再进过播音室。"',
+    '答案是"母女"。'
+  ], 'hw_hint_c3hotline');
+})();
+</script>
+</body>
+</html>

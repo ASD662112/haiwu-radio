@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
+<html>
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>海雾市图书馆 · 数字档案</title>
+<style type="text/css">
+body,td,th { font-family:宋体,SimSun,serif; font-size:13px; }
+body { background-color:#f0efe8; margin:0; padding:0; color:#222; }
+a { color:#1a4a8a; }
+.hdr { background-color:#5a6b4a; color:#fff; padding:10px 0; }
+.hdr-in { width:880px; margin:0 auto; }
+.hdr a { color:#e8f0e0; text-decoration:none; }
+.nav { background-color:#e2e0d4; border-bottom:1px solid #b8b6a8; padding:6px 0; }
+.nav-in { width:880px; margin:0 auto; }
+.wrap { width:880px; margin:0 auto; background:#fff; border-left:1px solid #d0cec0;
+        border-right:1px solid #d0cec0; padding:16px 20px; min-height:400px; }
+.foot { width:880px; margin:0 auto; padding:14px 20px; color:#777; font-size:11px; text-align:center; }
+.small { font-size:11px; color:#666; }
+.tbl { border-collapse:collapse; width:100%; }
+.tbl td, .tbl th { border:1px solid #c8c6b8; padding:6px 8px; }
+.tbl th { background:#e8e6da; text-align:left; font-weight:bold; }
+.tbl tr:nth-child(even) td { background:#fafaf6; }
+.search { background:#f4f3ec; border:1px solid #c8c6b8; padding:12px 14px; margin:0 0 18px 0; }
+input[type=text] { font-family:宋体; font-size:13px; padding:3px 6px; border:1px solid #b0ae9f; }
+button { font-family:宋体; font-size:12px; padding:4px 14px; background:#5a6b4a; color:#fff;
+         border:1px solid #45543a; cursor:pointer; }
+button:hover { background:#6a7b5a; }
+.hw-hints { margin:12px 0; }
+.hw-hints-btn { font-family:宋体; font-size:12px; padding:4px 10px; background:#e2e0d4;
+                border:1px solid #b8b6a8; cursor:pointer; }
+.hw-hints-btn:hover { background:#d5d3c6; }
+.hw-hints-btn:disabled { color:#999; cursor:default; }
+.hw-hint { margin:6px 0; padding:6px 10px; background:#fffbe8; border-left:3px solid #d0b040; }
+.hw-msg-ok { color:#2a6a2a; font-weight:bold; }
+.hw-msg-err { color:#a02020; font-weight:bold; }
+.hw-msg-warn { color:#8a6a20; }
+.notice { background:#fdf6e3; border:1px solid #e0d0a0; padding:10px 12px; margin:12px 0; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-in">
+    <table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>
+      <td><b style="font-size:16px;">海雾市图书馆 · 数字档案</b><br>
+          <span style="font-size:11px;color:#cfe0c0;">Haiwu Municipal Library — Digital Archive</span></td>
+      <td align="right" class="small" style="color:#dce8d0;">
+        检索系统 v1.2　|　<a href="#">使用说明</a>　|　<a href="#">联系我们</a>
+      </td>
+    </tr></table>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-in small">
+    <a href="index.html">档案首页</a> &nbsp;|&nbsp;
+    <a href="#">地方志</a> &nbsp;|&nbsp;
+    <a href="#">船舶登记</a> &nbsp;|&nbsp;
+    <a href="#">事故卷宗</a> &nbsp;|&nbsp;
+    <a href="#">声像资料</a> &nbsp;|&nbsp;
+    <a href="#">海事通告</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <p><b>档案检索</b></p>
+
+  <div class="search">
+    <form id="search-form" autocomplete="off">
+      <span>卷宗号：</span>
+      <input type="text" id="q" maxlength="20" placeholder="HW-____-____" style="width:180px;">
+      &nbsp;<button type="submit">检索</button>
+      &nbsp;<span id="s-msg" class="small"></span>
+      <br>
+      <span class="small" style="color:#888;">
+        格式：HW-年份-四位序号　例：HW-1998-0001
+      </span>
+    </form>
+  </div>
+
+  <div id="result" style="display:none;">
+    <p><b>检索结果</b>（1 条）</p>
+    <table class="tbl">
+      <tr>
+        <th width="170">卷宗号</th>
+        <th width="90">类别</th>
+        <th>题名</th>
+        <th width="100">形成时间</th>
+        <th width="80">状态</th>
+      </tr>
+      <tr>
+        <td><a href="record.html">HW-1998-0317</a></td>
+        <td>声像资料</td>
+        <td>《第七频率》1998 年 3 月 17 日播出母带</td>
+        <td>1998-03-18</td>
+        <td>限阅</td>
+      </tr>
+    </table>
+    <p class="small" style="margin-top:10px;">
+      注：状态为「限阅」的卷宗，需在阅览室申请后查阅。本系统仅提供目录信息。
+    </p>
+  </div>
+
+  <div class="notice">
+    <p style="margin:0 0 6px 0;"><b>系统公告</b></p>
+    <p style="margin:0 0 4px 0;" class="small">· 2004-09-01 起，本系统开放 1990 年后档案目录查询。</p>
+    <p style="margin:0 0 4px 0;" class="small">· 声像资料（录音、录像）暂不支持在线播放，需到馆查阅。</p>
+    <p style="margin:0;" class="small">· 部分卷宗涉及个人隐私，已做脱敏处理。</p>
+  </div>
+
+  <p>&nbsp;</p>
+  <p><b>热门检索</b></p>
+  <table class="tbl">
+    <tr><th width="200">检索词</th><th>说明</th></tr>
+    <tr><td>海雾港 1998</td><td>1998 年港区相关档案，共 412 条</td></tr>
+    <tr><td>沉船</td><td>本馆不提供该主题的在线检索，请到馆咨询</td></tr>
+    <tr><td>第七频率</td><td>声像资料 3 条，均标注「限阅」</td></tr>
+  </table>
+
+  <p class="small" style="margin-top:20px;color:#888;">
+    本馆地址：海雾市城关区文华路 12 号　电话：0580-8822xxx<br>
+    开放时间：周一至周五 9:00-17:00　周六 9:00-12:00
+  </p>
+
+</div>
+
+<div class="foot">
+  海雾市图书馆 版权所有 &copy; 2003-2005　技术支持：市信息中心<br>
+  页面执行时间: 0.021 秒　当前在线: 2 人
+</div>
+
+<script src="/haiwu-radio/shared/hw.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('search-form');
+  var q = document.getElementById('q');
+  var msg = document.getElementById('s-msg');
+  var result = document.getElementById('result');
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = q.value.trim().toUpperCase().replace(/\s+/g, '');
+    if (!v) {
+      msg.textContent = '请输入卷宗号。';
+      msg.className = 'small';
+      return;
+    }
+    // 只认这一个卷宗号（含 0317 的多种写法）
+    if (/0317$/.test(v) || v === '0317' || v === 'HW19980317') {
+      result.style.display = 'block';
+      msg.textContent = '找到 1 条。';
+      msg.style.color = '#2a6a2a';
+      HW.progress.unlock('s3_found');
+    } else {
+      result.style.display = 'none';
+      msg.textContent = '未找到相关卷宗。请检查卷宗号格式。';
+      msg.style.color = '#a02020';
+    }
+  });
+})();
+</script>
+</body>
+</html>
