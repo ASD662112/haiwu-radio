@@ -51,7 +51,12 @@
     "hw19990473":     ["59b37a19", "5fbed70f"],
 
     /* ---- 第 3 章终局 ---- */
-    "port17":   ["59b37a19", "5fbed70f"]
+    "port17":   ["59b37a19", "5fbed70f"],
+
+    /* ---- 附记三：船 ---- */
+    "port1998":   ["9255943a", "7e4da8e0", "584c748e", "2c796d68"],
+    "clinic0318": ["9c214b7c", "ea3bf35c", "cace8562", "59b37a19"],
+    "boatfinal":  ["1aa76617"]
   };
 
   function check(id, input) {
@@ -245,6 +250,10 @@
     ['https://haiwu-radio.net/~tape7', 'tape7'],
     ['http://haiwu-radio.net/~voice', 'voice'],
     ['https://haiwu-radio.net/~voice', 'voice'],
+    ['http://haiwu-radio.net/~clinic', 'clinic'],
+    ['https://haiwu-radio.net/~clinic', 'clinic'],
+    ['http://haiwu-radio.net/~port', 'port'],
+    ['https://haiwu-radio.net/~port', 'port'],
     ['http://meteo-1998.haiwu-radio.net', 'meteo'],
     ['https://meteo-1998.haiwu-radio.net', 'meteo'],
     ['http://blog.oldfriend-haiwu.net', 'blog'],
@@ -255,7 +264,7 @@
     ['https://haiwu-radio.net', 'radio']
   ];
 
-  var SITE_NAMES = ['radio', 'bbs', 'archive', 'tape7', 'voice', 'msa', 'blog', 'meteo'];
+  var SITE_NAMES = ['radio', 'bbs', 'archive', 'tape7', 'voice', 'clinic', 'port', 'msa', 'blog', 'meteo'];
 
   /* 部署前缀探测：GitHub Pages 等子目录部署时 pathname 形如 /haiwu/radio/xxx.html
      返回 '/haiwu'（无尾斜杠）；根部署返回 '' */
@@ -314,6 +323,10 @@
             rest = rest.replace(/^\/~tape7/, '') || '/';
           } else if (CANON[j][1] === 'voice') {
             rest = rest.replace(/^\/~voice/, '') || '/';
+          } else if (CANON[j][1] === 'clinic') {
+            rest = rest.replace(/^\/~clinic/, '') || '/';
+          } else if (CANON[j][1] === 'port') {
+            rest = rest.replace(/^\/~port/, '') || '/';
           }
           var isExternalSite = (CANON[j][1] !== localMode().site);
           // 所有站点都已制作，直接重写成本地地址
