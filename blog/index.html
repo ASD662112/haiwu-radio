@@ -1,4 +1,4 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
 <html>
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -151,12 +151,12 @@ button[type=submit]:hover { background:#9a5a3a; }
       <div class="hwbox">
         <p style="margin:0 0 8px 0;"><b>最后一篇里那串"编码"，是什么？</b></p>
         <p class="small" style="margin:0 0 10px 0;color:#7a6a5a;">
-          把它解出来。填<b>解出来的那段文字里的完整网址</b>（含 http://）。
+          把它解出来。写出<b>里面那个完整网址</b>（含 http://）。
         </p>
         <form id="ans-form" autocomplete="off">
           <input type="text" id="ans-input" maxlength="80" placeholder="http://..." style="width:100%;max-width:420px;">
           <p style="margin:8px 0 0 0;">
-            <button type="submit">提交</button>
+            <button type="submit">回复</button>
             &nbsp;<span id="ans-msg"></span>
           </p>
         </form>
@@ -170,11 +170,11 @@ button[type=submit]:hover { background:#9a5a3a; }
             Base64 解出来是两行：文件名，和一个网址。<br>
             可是这个网址——<code>~seventh/</code>——和档案馆给的 <code>~tape7/</code> 不一样。<br><br>
             <b>她记错了。</b>或者是她邻居转的时候弄错了。<br>
-            正确的目录是 <code>/~tape7/</code>，访问码还是 0317。<br>
+            实际目录是 <code>/~tape7/</code>，口令还是那个数。<br>
             但这条线索证明了另一件事：<b>磁带真的存在，而且被人带走了。</b>
           </p>
           <p style="margin:0;" class="small">
-            去隐藏站：<a href="http://haiwu-radio.net/~tape7/?k=0317" target="_blank">http://haiwu-radio.net/~tape7/?k=0317</a>
+            去看一眼：<a href="http://haiwu-radio.net/~tape7/" target="_blank">http://haiwu-radio.net/~tape7/</a>
           </p>
         </div>
         <div id="ans-hints"></div>
@@ -229,26 +229,26 @@ button[type=submit]:hover { background:#9a5a3a; }
     form: '#ans-form',
     msg: '#ans-msg',
     ok: '#ans-ok',
-    id: 'c2blog',
-    okText: '对了。',
-    failText: '不是这个。注意是完整的网址。',
+    id: 'oldfriend',
+    okText: '记下了。',
+    failText: '不是这个。要完整的网址。',
     onSuccess: function () {
-      HW.progress.unlock('c2blog');
+      HW.progress.unlock('oldfriend');
       HW.progress.setChapter(5);
     }
   });
 
-  if (HW.progress.has('c2blog')) {
+  if (HW.progress.has('oldfriend')) {
     document.getElementById('ans-ok').hidden = false;
     var m = document.getElementById('ans-msg');
-    m.textContent = '已记录。';
+    m.textContent = '已记下。';
     m.className = 'hw-msg hw-msg-ok';
   }
 
   HW.makeHints(document.getElementById('ans-hints'), [
-    '那串字符里有大写字母、小写字母和数字，末尾还有个等号。这是 Base64。',
-    '找个在线 Base64 解码，或者浏览器控制台跑 atob("...")。注意换行要去掉。',
-    '解出来是 http://haiwu-radio.net/~seventh/ （注意：这个网址是错的，正确目录是 /~tape7/）'
+    '那串字符有大写小写和数字，末尾一个等号。是 Base64。',
+    '在线找个 Base64 解码，或者控制台 atob("...")。换行要去掉。',
+    '解出来是 http://haiwu-radio.net/~seventh/ 。这个网址是错的，实际目录是 /~tape7/'
   ], 'hw_hint_c2blog');
 })();
 </script>

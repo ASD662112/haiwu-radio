@@ -188,7 +188,7 @@ button[type=submit]:hover { background:#d8b060; }
   <form id="ans-form" autocomplete="off">
     <input type="text" id="ans-input" maxlength="12" placeholder="两个字" style="width:150px;">
     &nbsp;
-    <button type="submit">提交</button>
+    <button type="submit">回复</button>
     &nbsp;<span id="ans-msg"></span>
   </form>
   <div id="ans-ok" hidden style="margin-top:14px;padding:14px;background:#1a2418;border-left:4px solid #70b070;">
@@ -350,26 +350,26 @@ button[type=submit]:hover { background:#d8b060; }
     form: '#ans-form',
     msg: '#ans-msg',
     ok: '#ans-ok',
-    id: 'c3hotline',
-    okText: '对了。',
-    failText: '不是这个。再听一遍热线录音。',
+    id: 'hotline99',
+    okText: '记下了。',
+    failText: '不是这个。',
     onSuccess: function () {
-      HW.progress.unlock('c3hotline');
+      HW.progress.unlock('hotline99');
       HW.progress.setChapter(7);
     }
   });
 
-  if (HW.progress.has('c3hotline')) {
+  if (HW.progress.has('hotline99')) {
     document.getElementById('ans-ok').hidden = false;
     var m = document.getElementById('ans-msg');
-    m.textContent = '已记录。';
+    m.textContent = '已记下。';
     m.className = 'hw-msg hw-msg-ok';
   }
 
   HW.makeHints(document.getElementById('ans-hints'), [
-    '听最后那段热线录音。来电者问"以前是谁"，主持人回答了一句。',
-    '她说："是我妈。她 98 年三月以后就没再进过播音室。"',
-    '答案是"母女"。'
+    '听最后那段热线录音。来电者问以前是谁，主持人答了一句。',
+    '她说：是我妈。她 98 年三月以后就没再进过播音室。',
+    '是「母女」。'
   ], 'hw_hint_c3hotline');
 })();
 </script>

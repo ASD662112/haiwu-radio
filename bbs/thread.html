@@ -269,12 +269,12 @@ button[type=submit]:hover { background:#5a80a8; }
   <div class="hwbox" style="background:#f9fbfd;border:2px solid #4a6f96;">
     <p style="margin:0 0 8px 0;"><b>你听到的编号是多少？</b></p>
     <p class="small" style="margin:0 0 10px 0;color:#567;">
-      填四位数即可。（提示：录音倒放之后，最后那两句重复的数字）
+      把你听到的写在下面。（四位数）
     </p>
     <form id="ans-form" autocomplete="off">
       <input type="text" id="ans-input" maxlength="12" placeholder="例如 1234" style="width:140px;">
       &nbsp;
-      <button type="submit">提交</button>
+      <button type="submit">回复</button>
       &nbsp;<span id="ans-msg"></span>
     </form>
     <div id="ans-ok" hidden style="margin-top:12px;padding:10px;background:#eaf7ea;border-left:4px solid #4a9a4a;">
@@ -311,32 +311,32 @@ button[type=submit]:hover { background:#5a80a8; }
     document.getElementById('btn-fwd'),
     document.getElementById('btn-rev'), lbl);
 
-  // 答案
+  // 核对
   HW.bindAnswer({
     form: '#ans-form',
     msg: '#ans-msg',
     ok: '#ans-ok',
-    id: 'p2',
-    okText: '对了。',
-    failText: '不是这个。再听一遍？',
+    id: 'wall1019',
+    okText: '记下了。',
+    failText: '好像不太对。',
     onSuccess: function () {
       HW.progress.setChapter(2);
     }
   });
 
   // 若已答对，直接显示
-  if (HW.progress.has('p2')) {
+  if (HW.progress.has('wall1019')) {
     document.getElementById('ans-ok').hidden = false;
     var m = document.getElementById('ans-msg');
-    m.textContent = '已记录。';
+    m.textContent = '已记下。';
     m.className = 'hw-msg hw-msg-ok';
   }
 
   // 三级提示
   HW.makeHints(document.getElementById('ans-hints'), [
-    '把录音倒过来放。页面上的"倒放"按钮就是干这个的。',
-    '倒放之后，人声会报出两遍同样的四位数字。',
-    '数字是 0317。也可以直接看 5 楼楼主自己的结论。'
+    '把录音倒过来放。页面上那个「倒放」按钮就是干这个的。',
+    '倒过来之后，人声会报出两遍同样的四位数字。',
+    '是 0317。5 楼楼主自己也写了。'
   ], 'hw_hint_p2');
 })();
 </script>

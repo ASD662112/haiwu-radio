@@ -126,12 +126,12 @@ button[type=submit]:hover { background:#666; }
   <p style="margin:0 0 8px 0;"><b>老张抄的那段摩斯，解出来是什么？</b></p>
   <p class="small" style="margin:0 0 10px 0;color:#555;">
     1.0 = 点（·），3.0 = 划（—）。<br>
-    注意：他把每个字母之间用 <code>/</code> 分开了。填解出来的<b>英文单词</b>。
+    每个字母之间他用 <code>/</code> 分开了。写出解出来的<b>英文单词</b>。
   </p>
   <form id="ans-form" autocomplete="off">
     <input type="text" id="ans-input" maxlength="20" placeholder="WORD" style="width:180px;">
     &nbsp;
-    <button type="submit">提交</button>
+    <button type="submit">回复</button>
     &nbsp;<span id="ans-msg"></span>
   </form>
   <div id="ans-ok" hidden style="margin-top:12px;padding:12px;background:#eef7ee;border-left:4px solid #1a6a1a;">
@@ -167,26 +167,26 @@ button[type=submit]:hover { background:#666; }
     form: '#ans-form',
     msg: '#ans-msg',
     ok: '#ans-ok',
-    id: 'c2meteo',
-    okText: '对了。',
-    failText: '不是这个。再看看那三组符号。',
+    id: 'meteo0317',
+    okText: '记下了。',
+    failText: '不是这个。',
     onSuccess: function () {
-      HW.progress.unlock('c2meteo');
+      HW.progress.unlock('meteo0317');
       HW.progress.setChapter(5);
     }
   });
 
-  if (HW.progress.has('c2meteo')) {
+  if (HW.progress.has('meteo0317')) {
     document.getElementById('ans-ok').hidden = false;
     var m = document.getElementById('ans-msg');
-    m.textContent = '已记录。';
+    m.textContent = '已记下。';
     m.className = 'hw-msg hw-msg-ok';
   }
 
   HW.makeHints(document.getElementById('ans-hints'), [
-    '把 1.0 当点、3.0 当划，逐组对照摩斯表。三组是同一个词。',
-    '摩斯表里 - . ... . 分开读是 T E S E。这不是标准词。',
-    '答案是 SOS —— 但严格说，老张抄错了，敲的人也不会摩斯。填 SOS 即可通过。'
+    '1.0 当点、3.0 当划，逐组查摩斯表。三组是同一个词。',
+    '- . ... . 分开读是 T E S E。不是标准词。',
+    '是 SOS —— 但严格说老张抄错了，敲的人也不会摩斯。'
   ], 'hw_hint_c2meteo');
 })();
 </script>

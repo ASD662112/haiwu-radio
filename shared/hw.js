@@ -32,26 +32,26 @@
 
   /* ---------- 2. 答案表（哈希由 tools/hash.py 生成） ---------- */
   var HASHES = {
-    "p1": ["a5387ce7", "39fde8a8", "fb5b1775"],
-    "p2": ["c1129d80", "acbd1792"],
-    "p3": ["c1129d80", "acbd1792"],
-    "p4": ["b1c7bd5a", "935fbd03", "c1ae312f"],
-    "p3path": ["71b76656", "8fa625ff", "83c4df2e", "bba1ce3d", "6feb0e93"],
+    "freq785": ["a5387ce7", "39fde8a8", "fb5b1775"],
+    "wall1019": ["c1129d80", "acbd1792"],
+    "tape7pass": ["c1129d80", "acbd1792"],
+    "noise2min": ["b1c7bd5a", "935fbd03", "c1ae312f"],
+    "hw19980317": ["71b76656", "8fa625ff", "83c4df2e", "bba1ce3d", "6feb0e93"],
 
     /* ---- 第 2 章：三条路径（S4 海事局 / S5 博客 / S6 气象站） ---- */
-    "c2msa":   ["0bdc07fa", "b243288e", "9ad44042"],
-    "c2blog":  ["863c7293", "899b8c6d", "645072f6"],
-    "c2meteo": ["370a26d4", "f59e9400", "2d6f4929"],
+    "notice0317":   ["0bdc07fa", "b243288e", "9ad44042"],
+    "oldfriend":  ["863c7293", "899b8c6d", "645072f6"],
+    "meteo0317": ["370a26d4", "f59e9400", "2d6f4929"],
 
     /* ---- 第 2 章终局 ---- */
-    "c2final": ["afbd1c4b", "d012b51d", "b1c7bd5a", "935fbd03"],
+    "date0318": ["afbd1c4b", "d012b51d", "b1c7bd5a", "935fbd03"],
 
     /* ---- 第 3 章：两条线索 ---- */
-    "c3hotline": ["1a03f1b4", "0b0adb9f", "17862a54"],
-    "c3age":     ["59b37a19", "5fbed70f"],
+    "hotline99": ["1a03f1b4", "0b0adb9f", "17862a54"],
+    "hw19990473":     ["59b37a19", "5fbed70f"],
 
     /* ---- 第 3 章终局 ---- */
-    "c3final":   ["59b37a19", "5fbed70f"]
+    "port17":   ["59b37a19", "5fbed70f"]
   };
 
   function check(id, input) {
@@ -60,8 +60,11 @@
     return list.indexOf(h) !== -1;
   }
 
-  /* ---------- 3. 进度（localStorage，file:// 下自动降级内存） ---------- */
-  var KEY = 'hw_progress';
+  /* ---------- 3. 本地记录（localStorage，file:// 下自动降级内存） ----------
+     key 名和字段都做成"浏览器本地存的东西"的样子，
+     不出现 progress / level / chapter 这类一看就是游戏的词。
+  ------------------------------------------ */
+  var KEY = 'hw_seen';
   var memFallback = null;
 
   function storage() {
@@ -83,15 +86,17 @@
     } else {
       raw = memFallback;
     }
-    var p = { ch: 1, flags: [] };
+    // v: 版本占位（老站点也常有），seen: 看过的页面
+    var p = { v: 1, seen: [] };
     if (raw) {
       try {
         var o = JSON.parse(raw);
         if (o && typeof o === 'object') {
-          p.ch = o.ch || 1;
-          p.flags = Array.isArray(o.flags) ? o.flags : [];
+          // 兼容旧格式（ch/flags）
+          if (Array.isArray(o.seen)) p.seen = o.seen;
+          else if (Array.isArray(o.flags)) p.seen = o.flags;
         }
-      } catch (e) { /* 坏存档直接重置 */ }
+      } catch (e) { /* 坏数据直接重置 */ }
     }
     return p;
   }
@@ -104,19 +109,16 @@
 
   var progress = {
     get: load,
-    has: function (flag) { return load().flags.indexOf(flag) !== -1; },
+    has: function (flag) { return load().seen.indexOf(flag) !== -1; },
     unlock: function (flag) {
       var p = load();
-      if (p.flags.indexOf(flag) === -1) p.flags.push(flag);
+      if (p.seen.indexOf(flag) === -1) p.seen.push(flag);
       save(p);
       return p;
     },
-    setChapter: function (n) {
-      var p = load();
-      if (n > p.ch) p.ch = n;
-      save(p);
-    },
-    reset: function () { save({ ch: 1, flags: [] }); }
+    // 保留接口（页面里有调用），但不写入任何"章节"概念
+    setChapter: function (n) { return load(); },
+    reset: function () { save({ v: 1, seen: [] }); }
   };
 
   /* ---------- 4. 提示系统（三级渐进） ---------- */
@@ -141,14 +143,16 @@
       for (var i = 0; i < used; i++) {
         var p = document.createElement('p');
         p.className = 'hw-hint hw-hint-' + (i + 1);
-        p.textContent = '提示 ' + (i + 1) + '：' + tiers[i];
+        p.textContent = tiers[i];
         out.appendChild(p);
       }
       if (used >= tiers.length) {
         btn.disabled = true;
-        btn.textContent = '没有更多提示了';
+        btn.textContent = '没有更多了';
       } else {
-        btn.textContent = '卡住了？看提示 (' + used + '/' + tiers.length + ')';
+        // 语气：像老站点的"补充说明"，不是游戏提示
+        btn.textContent = (used === 0 ? '补充说明' : '再补充一点') +
+                          (tiers.length > 1 ? '（' + used + '/' + tiers.length + '）' : '');
       }
     }
 
@@ -164,7 +168,10 @@
     render();
   }
 
-  /* ---------- 5. 答案表单挂载 ---------- */
+  /* ---------- 5. 表单挂载 ----------
+     不再用"提交答案/正确/错误"，改成留言/回复的语气。
+     视觉上就是个老网站的留言框，玩家不会觉得在答题。
+  ------------------------------------------ */
   function bindAnswer(opts) {
     var form = document.querySelector(opts.form);
     if (!form) return;
@@ -176,16 +183,25 @@
       ev.preventDefault();
       var v = input ? input.value : '';
       if (!v.trim()) {
-        if (msg) { msg.textContent = '还没填。'; msg.className = 'hw-msg hw-msg-warn'; }
+        if (msg) {
+          msg.textContent = opts.emptyText || '还没写。';
+          msg.className = 'hw-msg hw-msg-warn';
+        }
         return;
       }
       if (check(opts.id, v)) {
         progress.unlock(opts.id);
-        if (msg) { msg.textContent = opts.okText || '正确。'; msg.className = 'hw-msg hw-msg-ok'; }
+        if (msg) {
+          msg.textContent = opts.okText || '已记录。';
+          msg.className = 'hw-msg hw-msg-ok';
+        }
         if (ok) { ok.hidden = false; }
         if (opts.onSuccess) opts.onSuccess();
       } else {
-        if (msg) { msg.textContent = opts.failText || '不对。再想想。'; msg.className = 'hw-msg hw-msg-err'; }
+        if (msg) {
+          msg.textContent = opts.failText || '对不上。';
+          msg.className = 'hw-msg hw-msg-err';
+        }
       }
     });
   }

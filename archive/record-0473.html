@@ -1,4 +1,4 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
 <html>
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -149,12 +149,12 @@ button[type=submit]:hover { background:#6a7b5a; }
   <div class="hwbox">
     <p style="margin:0 0 8px 0;"><b>序号 04（代班）1999 年时多大？</b></p>
     <p class="small" style="margin:0 0 10px 0;color:#555;">
-      表里有出生年。填<b>年龄数字</b>（填阿拉伯数字或汉字都行）。
+      表里有出生年。写出<b>年龄</b>。
     </p>
     <form id="ans-form" autocomplete="off">
       <input type="text" id="ans-input" maxlength="8" placeholder="数字" style="width:120px;">
       &nbsp;
-      <button type="submit">提交</button>
+      <button type="submit">查证</button>
       &nbsp;<span id="ans-msg"></span>
     </form>
     <div id="ans-ok" hidden style="margin-top:12px;padding:12px;background:#eef7ee;border-left:4px solid #2a7a2a;">
@@ -170,8 +170,8 @@ button[type=submit]:hover { background:#6a7b5a; }
         现在只剩一个问题：<b>母亲去哪了？</b>
       </p>
       <p style="margin:12px 0 0 0;" class="small">
-        下一站：<a href="http://haiwu-radio.net/~tape7/" target="_blank">回隐藏站</a>
-        （第 3 章终局已解锁）
+        另有一页：<a href="http://haiwu-radio.net/~tape7/" target="_blank">/~tape7/</a>
+        （另有一页，见 /~tape7/）
       </p>
     </div>
     <div id="ans-hints"></div>
@@ -194,26 +194,26 @@ button[type=submit]:hover { background:#6a7b5a; }
     form: '#ans-form',
     msg: '#ans-msg',
     ok: '#ans-ok',
-    id: 'c3age',
-    okText: '对了。',
-    failText: '不是这个。看序号 04 的出生年。',
+    id: 'hw19990473',
+    okText: '对上了。',
+    failText: '不是这个。',
     onSuccess: function () {
-      HW.progress.unlock('c3age');
+      HW.progress.unlock('hw19990473');
       HW.progress.setChapter(8);
     }
   });
 
-  if (HW.progress.has('c3age')) {
+  if (HW.progress.has('hw19990473')) {
     document.getElementById('ans-ok').hidden = false;
     var m = document.getElementById('ans-msg');
-    m.textContent = '已记录。';
+    m.textContent = '已查证。';
     m.className = 'hw-msg hw-msg-ok';
   }
 
   HW.makeHints(document.getElementById('ans-hints'), [
     '1999 年减 1982 年。',
-    '表里写得很清楚：序号 04 出生年 1982。',
-    '答案是 17。'
+    '序号 04 的出生年是 1982。',
+    '是 17。'
   ], 'hw_hint_c3age');
 })();
 </script>

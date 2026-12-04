@@ -163,12 +163,12 @@ audio { width:340px; }
     <p style="margin:0 0 8px 0;"><b>这份通告的结论，和录音里说的，矛盾在哪？</b></p>
     <p class="small" style="margin:0 0 10px 0;color:#555;">
       通告说当晚"无船舶报告"，可录音里有人坚持"电台录到了"。<br>
-      问题出在时间上。填<b>通告落款的日期</b>（格式：YYYYMMDD）。
+      问题出在时间上。写出<b>通告落款的日期</b>（YYYYMMDD）。
     </p>
     <form id="ans-form" autocomplete="off">
       <input type="text" id="ans-input" maxlength="12" placeholder="YYYYMMDD" style="width:160px;">
       &nbsp;
-      <button type="submit">提交</button>
+      <button type="submit">回复</button>
       &nbsp;<span id="ans-msg"></span>
     </form>
     <div id="ans-ok" hidden style="margin-top:12px;padding:12px;background:#eef7ee;border-left:4px solid #1a6a1a;">
@@ -226,26 +226,26 @@ audio { width:340px; }
     form: '#ans-form',
     msg: '#ans-msg',
     ok: '#ans-ok',
-    id: 'c2msa',
-    okText: '对了。',
-    failText: '不是这个日期。看看通告落款。',
+    id: 'notice0317',
+    okText: '记下了。',
+    failText: '不是这个日期。',
     onSuccess: function () {
-      HW.progress.unlock('c2msa');
+      HW.progress.unlock('notice0317');
       HW.progress.setChapter(5);
     }
   });
 
-  if (HW.progress.has('c2msa')) {
+  if (HW.progress.has('notice0317')) {
     document.getElementById('ans-ok').hidden = false;
     var m = document.getElementById('ans-msg');
-    m.textContent = '已记录。';
+    m.textContent = '已记下。';
     m.className = 'hw-msg hw-msg-ok';
   }
 
   HW.makeHints(document.getElementById('ans-hints'), [
-    '通告正文里写的是"3 月 17 日凌晨"，但落款日期是另一个日子。',
-    '拉到最下面看落款：1998 年 3 月 18 日。',
-    '填 19980318。'
+    '正文写的是 3 月 17 日凌晨，落款是另一个日子。',
+    '最下面的落款：1998 年 3 月 18 日。',
+    '是 19980318。'
   ], 'hw_hint_c2msa');
 })();
 </script>

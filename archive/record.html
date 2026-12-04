@@ -1,4 +1,4 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN">
 <html>
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -134,12 +134,12 @@ button[type=submit]:hover { background:#6a7b5a; }
     <p style="margin:0 0 8px 0;"><b>这盘带子的数字副本，放在哪里？</b></p>
     <p class="small" style="margin:0 0 10px 0;color:#555;">
       本页说数字副本未开放。但电台的旧服务器上，有个目录一直没关。
-      填那个目录的<b>路径</b>（从根目录开始，含结尾斜杠）。
+      写出那个目录的<b>路径</b>（从根目录开始，带结尾斜杠）。
     </p>
     <form id="ans-form" autocomplete="off">
       <input type="text" id="ans-input" maxlength="40" placeholder="/~xxxx/" style="width:220px;">
       &nbsp;
-      <button type="submit">提交</button>
+      <button type="submit">查证</button>
       &nbsp;<span id="ans-msg"></span>
     </form>
     <div id="ans-ok" hidden style="margin-top:12px;padding:12px;background:#eef7ee;border-left:4px solid #2a7a2a;">
@@ -149,8 +149,8 @@ button[type=submit]:hover { background:#6a7b5a; }
         地址：<a href="http://haiwu-radio.net/~tape7/" target="_blank">http://haiwu-radio.net/~tape7/</a>
       </p>
       <p style="margin:0;" class="small" style="color:#555;">
-        —— 访问时需要访问码。就是你从论坛录音里听到的那个数字。<br>
-        完整地址：<code>http://haiwu-radio.net/~tape7/?k=0317</code>
+        —— 目录是开着的，但进去要口令。口令在论坛那段录音里。<br>
+        地址：<code>http://haiwu-radio.net/~tape7/</code>
       </p>
     </div>
     <div id="ans-hints"></div>
@@ -174,26 +174,26 @@ button[type=submit]:hover { background:#6a7b5a; }
     form: '#ans-form',
     msg: '#ans-msg',
     ok: '#ans-ok',
-    id: 'p3path',
-    okText: '对了。',
-    failText: '不是这个路径。再看看线索。',
+    id: 'hw19980317',
+    okText: '对上了。',
+    failText: '不是这个路径。',
     onSuccess: function () {
-      HW.progress.unlock('p3path');
+      HW.progress.unlock('hw19980317');
       HW.progress.setChapter(3);
     }
   });
 
-  if (HW.progress.has('p3path')) {
+  if (HW.progress.has('hw19980317')) {
     document.getElementById('ans-ok').hidden = false;
     var m = document.getElementById('ans-msg');
-    m.textContent = '已记录。';
+    m.textContent = '已查证。';
     m.className = 'hw-msg hw-msg-ok';
   }
 
   HW.makeHints(document.getElementById('ans-hints'), [
-    '路径跟"带子"有关。目录名里有个数字。',
-    '论坛 5 楼提到"那个页面要密码"，说明目录是存在的。目录名形如 /~tape7/。',
-    '答案是 /~tape7/ 。配合访问码 0317 使用。'
+    '路径跟「带子」有关。目录名里有个数字。',
+    '论坛 5 楼提到那个页面要口令，说明目录是存在的。形如 /~xxx/。',
+    '是 /~tape7/ 。进去要口令，论坛录音里有。'
   ], 'hw_hint_p3path');
 })();
 </script>
