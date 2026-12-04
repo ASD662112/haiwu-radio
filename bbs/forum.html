@@ -24,7 +24,7 @@ a:hover { text-decoration:underline; color:#c00; }
 <style type="text/css">
 /* hw-responsive：窄屏兜底，老页面也不能塌 */
 @media screen and (max-width: 980px) {
-  .wrap, .hdr table, .nav, .hdr > table { width:100% !important; max-width:100% !important; }
+  .wrap, .hdr table, .nav, .hdr > table { width:100% !important; max-width:100% !important; box-sizing:border-box !important; }
   .hdr, .nav { padding-left:8px; padding-right:8px; }
   .wrap { padding:8px !important; border-left:0; border-right:0; }
   .post table, .post table tr, .post table td { display:block !important; width:auto !important; }
