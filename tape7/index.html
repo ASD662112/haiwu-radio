@@ -79,14 +79,36 @@ Apache/1.3.9 Server at haiwu-radio.net Port 80
 
   <div class="spectro-wrap">
     <p class="small" style="font-family:宋体;font-size:13px;color:#333;">
+      <b>tape7-0317.wav</b> —— 母带开头（前 18 秒，阿雾念信）
+    </p>
+    <p>
+      <button type="button" id="btn-head" style="font-family:宋体;font-size:12px;padding:4px 12px;
+        background:#e0e0e0;border:1px solid #666;cursor:pointer;">▶ 播放</button>
+      &nbsp;<span class="small" id="head-label" style="color:#555;">未播放</span>
+    </p>
+    <audio id="au-head" preload="none" src="/haiwu-radio/assets/audio/tape7-readme.mp3"></audio>
+    <p class="small" style="font-family:宋体;font-size:12px;color:#666;margin:6px 0 0 0;">
+      这一段是正常录音。往下那两分钟就不是了。
+    </p>
+
+    <p class="small" style="font-family:宋体;font-size:13px;color:#333;margin-top:18px;">
       <b>tape7-noise.wav</b> —— 母带最后两分钟（已转码，可直接播放）
     </p>
     <p>
       <button type="button" id="btn-play" style="font-family:宋体;font-size:12px;padding:4px 12px;
         background:#e0e0e0;border:1px solid #666;cursor:pointer;">▶ 播放</button>
       &nbsp;<span class="small" id="play-label" style="color:#555;">未播放</span>
+      &nbsp;&nbsp;
+      <button type="button" id="btn-static" style="font-family:宋体;font-size:12px;padding:4px 10px;
+        background:#f0f0f0;border:1px solid #999;cursor:pointer;">▶ 空白磁带对照</button>
+      &nbsp;<span class="small" id="static-label" style="color:#777;"></span>
     </p>
     <audio id="au-noise" preload="none" src="/haiwu-radio/assets/audio/tape7-spectrum.mp3"></audio>
+    <audio id="au-static" preload="none" src="/haiwu-radio/assets/audio/static.mp3"></audio>
+    <p class="small" style="font-family:宋体;font-size:12px;color:#666;margin:6px 0 0 0;">
+      "空白磁带对照"是一段没录过东西的带子，只有底噪。<br>
+      两段对比着听，能听出最后那两分钟"不干净"——但它确实没有声音。
+    </p>
 
     <p class="small" style="font-family:宋体;font-size:13px;color:#333;margin-top:14px;">
       <b>频谱分析</b>
@@ -804,6 +826,31 @@ Apache/1.3.9 Server at haiwu-radio.net Port 80
       lbl.textContent = '已暂停';
     }
   });
+
+  /* 母带开头（念信）与空白磁带对照 */
+  function simplePlayer(audioId, btnId, lblId, playingText) {
+    var a = document.getElementById(audioId);
+    var b = document.getElementById(btnId);
+    var l = document.getElementById(lblId);
+    if (!a || !b) return;
+    b.addEventListener('click', function () {
+      if (!a.paused) {
+        a.pause(); a.currentTime = 0;
+        if (l) l.textContent = '已停止';
+        return;
+      }
+      // 互斥：停掉别的
+      [audio, document.getElementById('au-static'),
+       document.getElementById('au-head')].forEach(function (x) {
+        if (x && x !== a) { x.pause(); x.currentTime = 0; }
+      });
+      a.play();
+      if (l) l.textContent = playingText || '播放中……';
+      a.onended = function () { if (l) l.textContent = '播放结束'; };
+    });
+  }
+  simplePlayer('au-head', 'btn-head', 'head-label', '播放中……（念信）');
+  simplePlayer('au-static', 'btn-static', 'static-label', '播放中……（底噪）');
 
   audio.addEventListener('ended', function () {
     lbl.textContent = '播放结束。';

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -50,6 +50,32 @@ table.f th { border:1px solid #1e3b2a; padding:6px 8px; background-color:#1c3325
 据老听众反映，在这个频率上能听到一段<b>重复的滴滴声</b>，像是电报。</p>
 <p class="small">台内说明：那是邻省气象台的整点报时，与本台无关。（1998 年 12 月答复）</p>
 
+<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:14px 0;">
+<tr><td style="background-color:#12241a;border:1px solid #1e3b2a;padding:12px 14px;">
+  <p class="small" style="margin:0 0 8px 0;color:#7ab08c;">
+    <b>7.85 MHz 录音片段</b>　听众翻录，1998 年 3 月<br>
+    来源：论坛用户"无线电老张"，2003 年 11 月上传
+  </p>
+  <p style="margin:0 0 8px 0;">
+    <button type="button" id="btn-beacon"
+      style="font-family:宋体;font-size:12px;padding:5px 14px;background:#1c3325;
+             color:#9fd6ae;border:1px solid #2e4b38;cursor:pointer;">▶ 播放录音</button>
+    &nbsp;<span class="small" id="beacon-label" style="color:#5c8a6c;">未播放</span>
+  </p>
+  <audio id="au-beacon" preload="none" src="/haiwu-radio/assets/audio/beacon-785.mp3"></audio>
+  <p class="small" style="margin:8px 0 0 0;color:#5c8a6c;">
+    时长 41 秒。音质很差，背景是海浪和电流声。<br>
+    老张在帖子里说："这段我听了不下一百遍，不像是气象台的报时。"
+  </p>
+</td></tr>
+</table>
+
+<p class="small" style="color:#4a7a5c;">
+  ※ 老张 2003 年 11 月 19 日在论坛发过这段录音，说"听着像呼号"。
+  版主"海风"回了一句"别瞎猜"，帖子就沉了。<br>
+  ※ 他也试过把这段录下来放慢一半听，说"里面有字"，但没人理他。
+</p>
+
 <p>&nbsp;</p>
 <p style="color:#c8e8d2;"><b>短波收听小技巧</b></p>
 <p>· 夜间电离层反射强，短波比白天清晰，但会有周期性衰落（声音忽大忽小）。<br>
@@ -73,5 +99,23 @@ table.f th { border:1px solid #1e3b2a; padding:6px 8px; background-color:#1c3325
 </td></tr>
 </table>
 <script src="/haiwu-radio/shared/hw.js"></script>
+<script>
+(function () {
+  var au = document.getElementById('au-beacon');
+  var btn = document.getElementById('btn-beacon');
+  var lbl = document.getElementById('beacon-label');
+  if (!au || !btn) return;
+  btn.addEventListener('click', function () {
+    if (!au.paused) {
+      au.pause(); au.currentTime = 0;
+      lbl.textContent = '已停止';
+      return;
+    }
+    au.play();
+    lbl.textContent = '播放中……';
+    au.onended = function () { lbl.textContent = '播放结束'; };
+  });
+})();
+</script>
 </body>
 </html>
